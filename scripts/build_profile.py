@@ -307,6 +307,216 @@ def coordinates_card():
     return frame(H, "\n".join(b))
 
 
+# ───────────────────────── 5. live star map (GitHub Pages: docs/index.html) ─────────────────────────
+REPO = "https://github.com/Yashvi-tank/"
+# star key -> (card slug, link, link label)
+LIVE = {
+    "gdpr": ("gdpr-copilot", REPO + "gdpr-copilot", "Open repository"),
+    "token": ("token-introspect", REPO + "token-introspect", "Open repository"),
+    "fraud": ("fraud-detection-api", REPO + "Fraud-detection-API", "Open repository"),
+    "estate": ("real-estate-explorer", REPO + "real-estate-explorer", "Open repository"),
+    "cine": ("cinevault", REPO + "CineVault", "Open repository"),
+    "itin": ("itinera", "https://github.com/Yashvi-tank?tab=repositories", "All repositories"),
+}
+FORMING_TEXT = {
+    "LLM applications": "Software with a language model at its core. Not built yet: this is the first thing I am heading towards.",
+    "RAG systems": "Giving a model the right documents at the right moment. Not built yet, and next on my list to learn properly.",
+    "AI agents": "Models that plan, call tools and finish a task. Not built yet. The furthest star on this chart, for now.",
+}
+
+PAGE = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yashvi Tank · star chart</title>
+<meta name="description" content="Yashvi Tank, AI Software Developer. An interactive star chart of projects.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0C0E;color:#F2F3F5;font-family:'Helvetica Neue','Segoe UI',Helvetica,Arial,sans-serif;font-weight:300}
+a{color:inherit}
+header{text-align:center;padding:56px 20px 26px}
+.coords,.role,.hint,.open,.note,.chip,.kicker,footer a{text-transform:uppercase;letter-spacing:.3em;font-weight:400}
+.coords{font-size:10.5px;color:#8A8F97}
+h1{font-weight:200;font-size:clamp(38px,7vw,68px);letter-spacing:.07em;margin:22px 0 14px}
+.role{font-size:clamp(11px,1.6vw,15px);letter-spacing:.5em;color:#C4C8CE}
+.open{font-size:10px;color:#C4C8CE;margin-top:22px}
+.hint{font-size:10px;color:#8A8F97;text-align:center;margin:0 0 14px}
+main{max-width:1180px;margin:0 auto;padding:0 14px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;border-radius:12px}
+.tw{animation:tw 4s ease-in-out infinite}
+.tw2{animation-duration:5.5s;animation-delay:-1.2s}.tw3{animation-duration:7s;animation-delay:-3s}
+.tw4{animation-duration:3.2s;animation-delay:-2s}.tw5{animation-duration:9s;animation-delay:-5s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+.ping{animation:ping 7.2s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+@keyframes ping{0%{transform:scale(.25);opacity:.9}30%,100%{transform:scale(1);opacity:0}}
+.breathe{animation:br 6s ease-in-out infinite}@keyframes br{0%,100%{opacity:.5}50%{opacity:1}}
+.hot{cursor:pointer;outline:none}
+.hot .core{transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.hot:hover .core,.hot:focus-visible .core,.hot.sel .core{transform:scale(1.35)}
+.hot .name{transition:fill .25s}
+.hot .sel-ring{opacity:0;transition:opacity .3s;transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+.hot:hover .sel-ring,.hot:focus-visible .sel-ring{opacity:.55}
+.hot.sel .sel-ring{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.link{transition:stroke-opacity .3s,stroke-width .3s}
+.link.on{stroke-opacity:.95;stroke-width:1.2}
+.chart.dim .hot:not(.sel):not(:hover){opacity:.45;transition:opacity .3s}
+.pop{position:absolute;z-index:5;width:340px;max-width:calc(100vw - 28px);padding:22px 22px 20px;border-radius:16px;
+ background:rgba(22,23,27,.78);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);
+ border:1px solid rgba(196,200,206,.22);box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset;
+ opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1)}
+.pop.show{opacity:1;transform:none;pointer-events:auto}
+.pop .note{font-size:9.5px;color:#8A8F97}
+.pop h2{font-weight:200;font-size:28px;letter-spacing:.02em;margin:8px 0 10px}
+.pop p{font-size:14.5px;line-height:1.55;color:#C4C8CE;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.chip{font-size:9px;letter-spacing:.16em;color:#C4C8CE;padding:6px 11px;border-radius:99px;border:1px solid rgba(196,200,206,.32);background:rgba(255,255,255,.04)}
+.go{display:inline-flex;align-items:center;gap:10px;font-size:10px;text-transform:uppercase;letter-spacing:.3em;font-weight:400;text-decoration:none;
+ color:#0B0C0E;background:#F2F3F5;padding:11px 16px;border-radius:99px;transition:background .2s,transform .2s}
+.go:hover{background:#fff;transform:translateX(2px)}
+.x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(196,200,206,.25);background:none;color:#C4C8CE;font-size:15px;line-height:1;cursor:pointer}
+.x:hover{background:rgba(255,255,255,.08);color:#fff}
+.about{max-width:760px;margin:44px auto 0;padding:0 20px;display:grid;grid-template-columns:130px 1fr;gap:14px 18px;font-size:15px}
+.kicker{font-size:9.5px;color:#8A8F97;padding-top:5px}
+footer{text-align:center;padding:54px 20px 70px}
+footer p{font-weight:200;font-size:22px;letter-spacing:.08em;margin:0 0 22px}
+footer a{font-size:10px;color:#C4C8CE;text-decoration:none;margin:0 14px;border-bottom:1px solid rgba(196,200,206,.35);padding-bottom:4px}
+footer a:hover{color:#fff;border-color:#fff}
+@media (max-width:640px){
+ .pop{position:fixed;left:14px!important;right:14px;top:auto!important;bottom:14px;width:auto}
+ .about{grid-template-columns:1fr;gap:4px 0}.about .kicker{margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="coords">48.8566° N &nbsp; 2.3522° E &nbsp; Paris</div>
+  <h1>Yashvi Tank</h1>
+  <div class="role">AI Software Developer</div>
+  <div class="open">open to opportunities &nbsp;·&nbsp; open to connect &nbsp;·&nbsp; open to collaborate</div>
+</header>
+<main>
+  <p class="hint">Select a star</p>
+  <div class="chart" id="chart">
+    __SVG__
+    <div class="pop" id="pop" role="dialog" aria-live="polite">
+      <button class="x" id="close" aria-label="Close">×</button>
+      <div class="note" id="p-note"></div>
+      <h2 id="p-name"></h2>
+      <p id="p-desc"></p>
+      <div class="chips" id="p-chips"></div>
+      <a class="go" id="p-go" target="_blank" rel="noopener"><span id="p-label"></span> <span>→</span></a>
+    </div>
+  </div>
+</main>
+<section class="about">
+  <div class="kicker">Based in</div><div>Paris, France</div>
+  <div class="kicker">Studied</div><div>B.Sc. Computer Science, EPITA Paris</div>
+  <div class="kicker">Day to day</div><div>Full-stack work at Askeal: React, Node.js, TypeScript, auth flows, databases</div>
+  <div class="kicker">Open to</div><div>Opportunities, new connections and collaborations</div>
+</section>
+<footer>
+  <p>Clear skies. Say hello.</p>
+  <a href="https://www.linkedin.com/in/yashvi-tank-247b2230/">LinkedIn</a>
+  <a href="https://github.com/Yashvi-tank">GitHub</a>
+</footer>
+<script>
+const DATA = __DATA__;
+const chart = document.getElementById('chart'), pop = document.getElementById('pop');
+const $ = id => document.getElementById(id);
+let current = null;
+function place(el){
+  const c = chart.getBoundingClientRect(), r = el.querySelector('.hit').getBoundingClientRect();
+  const cx = r.left + r.width/2 - c.left, cy = r.top + r.height/2 - c.top;
+  const w = pop.offsetWidth, h = pop.offsetHeight, gap = r.width/2 + 14;
+  let x = cx + gap; if (x + w > c.width - 8) x = cx - gap - w; if (x < 8) x = Math.max(8, (c.width - w)/2);
+  let y = cy - h/2; y = Math.max(8, Math.min(y, c.height - h - 8));
+  pop.style.left = x + 'px'; pop.style.top = y + 'px';
+}
+function open(el){
+  const d = DATA[el.dataset.id]; if (!d) return;
+  if (current) current.classList.remove('sel');
+  current = el; el.classList.add('sel'); chart.classList.add('dim');
+  $('p-note').textContent = d.note; $('p-name').textContent = d.name; $('p-desc').textContent = d.desc;
+  $('p-chips').innerHTML = ''; d.stack.forEach(t => { const s = document.createElement('span'); s.className = 'chip'; s.textContent = t; $('p-chips').appendChild(s); });
+  $('p-go').href = d.href; $('p-label').textContent = d.label;
+  document.querySelectorAll('.link').forEach(l => l.classList.toggle('on', l.dataset.a === el.dataset.id || l.dataset.b === el.dataset.id));
+  place(el); pop.classList.add('show');
+  history.replaceState(null, '', '#' + el.dataset.id);
+}
+function close(){
+  pop.classList.remove('show'); chart.classList.remove('dim');
+  if (current) current.classList.remove('sel'); current = null;
+  document.querySelectorAll('.link.on').forEach(l => l.classList.remove('on'));
+  history.replaceState(null, '', location.pathname);
+}
+document.querySelectorAll('.hot').forEach(el => {
+  el.addEventListener('click', e => { e.stopPropagation(); current === el ? close() : open(el); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
+  el.addEventListener('mouseenter', () => { if (!current) document.querySelectorAll('.link').forEach(l => l.classList.toggle('on', l.dataset.a === el.dataset.id || l.dataset.b === el.dataset.id)); });
+  el.addEventListener('mouseleave', () => { if (!current) document.querySelectorAll('.link.on').forEach(l => l.classList.remove('on')); });
+});
+$('close').addEventListener('click', close);
+pop.addEventListener('click', e => e.stopPropagation());
+document.addEventListener('click', close);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+addEventListener('resize', () => { if (current) place(current); });
+const first = document.querySelector('.hot[data-id="' + location.hash.slice(1) + '"]'); if (first) open(first);
+</script>
+</body>
+</html>
+"""
+
+
+def live_page():
+    import json
+    H = 570
+    b = [milky_way(H, 480, 150, 8, 520, 150, .38, 9), starfield(H, 21, density=.8),
+         label(40, 50, "The chart", 11, SILVER, anchor="start", spacing=5, weight=400, upper=True),
+         label(40, 74, "Each star is something I built. Each line is what two of them share.", 13.5, GREY, anchor="start")]
+    for a, c, text, dx, dy in LINKS:
+        x1, y1 = STARS[a][:2]
+        x2, y2 = STARS[c][:2]
+        b.append(f'<line class="link" data-a="{a}" data-b="{c}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{SILVER}" stroke-opacity=".30" stroke-width=".7"/>')
+        b.append(label((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, text, 9, GREY, spacing=1.5, weight=400, upper=True))
+    pts = [STARS[p][:2] if isinstance(p, str) else FORMING[p][:2] for p in FORMING_PATH]
+    b.append(f'<path d="M{" L".join(f"{x},{y}" for x, y in pts)}" fill="none" stroke="{SILVER}" stroke-opacity=".55" stroke-dasharray="1 6" stroke-linecap="round"/>')
+
+    data = {}
+
+    def hot(key, x, y, r, inner, name):
+        ring = (f'<circle class="sel-ring" cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="3 6"/>')
+        return (f'<g class="hot" data-id="{key}" tabindex="0" role="button" aria-label="{esc(name)}">'
+                f'{ring}<g class="core">{inner}</g><circle class="hit" cx="{x}" cy="{y}" r="{r + 6}" fill="#000" fill-opacity="0"/></g>')
+
+    for i, (x, y, text) in enumerate(FORMING):
+        key = "forming-" + text.split()[0].lower()
+        inner = (f'<g class="breathe" style="animation-delay:-{i * 2}s">'
+                 f'<circle cx="{x}" cy="{y}" r="17" fill="#B4C2E8" opacity=".8" filter="url(#fog)"/>'
+                 f'<circle cx="{x + 2}" cy="{y - 1}" r="5" fill="#EEF2FF" opacity=".9" filter="url(#soft)"/></g>')
+        b.append(hot(key, x, y, 24, inner, text))
+        b.append(label(x, y - 28, text, 14, SILVER, italic=True))
+        b.append(label(x, y + 38, "forming", 8.5, GREY, spacing=3, weight=400, upper=True))
+        data[key] = dict(name=text, note="forming next", desc=FORMING_TEXT[text], stack=[],
+                         href=REPO + "Ai-Engineering-Lab", label="Open AI Engineering Lab")
+
+    for i, (key, (x, y, text, note, tint)) in enumerate(STARS.items()):
+        slug, href, lab = LIVE[key]
+        c = CARDS[slug]
+        inner = target(x, y, 26, delay=i * 1.2) + bright_star(x, y, 1.0, tint, cls=f"tw tw{i % 5 + 1}")
+        b.append(hot(key, x, y, 24, inner, text))
+        b.append(label(x, y + 40, text, 14.5, WHITE, weight=400))
+        b.append(label(x, y + 56, note, 8.5, GREY, spacing=2, weight=400, upper=True))
+        data[key] = dict(name=c[0], note=c[1], desc=" ".join(c[3]), stack=c[4], href=href, label=lab)
+
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Star chart of projects">'
+           f'<defs>{defs(H, [(9, 480, 150, 520, 150)])}</defs><rect width="{W}" height="{H}" fill="url(#sky)"/>' + "\n".join(b) + '</svg>')
+    return PAGE.replace("__SVG__", svg).replace("__DATA__", json.dumps(data))
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for name, fn in [("sky", sky), ("constellation", constellation), ("horizon", horizon)]:
@@ -317,3 +527,7 @@ if __name__ == "__main__":
     (OUT / "star-forming.svg").write_text(forming_card(), encoding="utf-8")
     (OUT / "star-coordinates.svg").write_text(coordinates_card(), encoding="utf-8")
     print("wrote", len(CARDS) + 2, "cards")
+    docs = OUT.parent / "docs"
+    docs.mkdir(exist_ok=True)
+    (docs / "index.html").write_text(live_page(), encoding="utf-8")
+    print("wrote docs/index.html")
