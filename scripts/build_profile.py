@@ -4,6 +4,7 @@
   assets/sky.svg            the title sky
   assets/constellation.svg  projects as stars, shared stack as the lines between them
   assets/horizon.svg        the closing horizon
+  assets/star-*.svg         one card per star, shown when it is opened in the README
 
 Edit the data below, then run:  python3 scripts/build_profile.py
 No dependencies. The SVGs are self-contained (CSS animation only, no scripts,
@@ -117,6 +118,19 @@ def bright_star(x, y, size=1.0, tint="#FFFFFF", cls=""):
             f'<circle cx="{x}" cy="{y}" r="{1.9 * size:.1f}" fill="#fff"/>')
 
 
+PING_CSS = (".ping{animation:ping 7.2s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}"
+            "@keyframes ping{0%{transform:scale(.25);opacity:.9}30%,100%{transform:scale(1);opacity:0}}")
+
+
+def target(x, y, r, delay=0.0):
+    """Selection ring around a star: a hairline circle with four ticks, plus a ring that pings outward."""
+    t = r * .55
+    ticks = "".join(f'<line x1="{x + dx * t}" y1="{y + dy * t}" x2="{x + dx * (t + 4)}" y2="{y + dy * (t + 4)}" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>'
+                    for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)])
+    return (f'<circle cx="{x}" cy="{y}" r="{t}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".7"/>{ticks}'
+            f'<circle class="ping" style="animation-delay:{delay:.1f}s" cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#fff" stroke-width=".9"/>')
+
+
 # ───────────────────────── 1. title sky ─────────────────────────
 def sky():
     H = 400
@@ -161,7 +175,7 @@ FORMING_PATH = ["gdpr", 0, 1, 2]  # dotted route from a built star through the f
 
 def constellation():
     H = 570
-    css = ".breathe{animation:br 6s ease-in-out infinite}@keyframes br{0%,100%{opacity:.5}50%{opacity:1}}"
+    css = PING_CSS + ".breathe{animation:br 6s ease-in-out infinite}@keyframes br{0%,100%{opacity:.5}50%{opacity:1}}"
     b = [milky_way(H, 480, 150, 8, 520, 150, .38, 9),
          starfield(H, 21, density=.8),
          label(40, 50, "The chart", 11, SILVER, anchor="start", spacing=5, weight=400, upper=True),
@@ -185,6 +199,7 @@ def constellation():
         b.append(label(x, y + 32, "forming", 8.5, GREY, spacing=3, weight=400, upper=True))
 
     for i, (x, y, text, note, tint) in enumerate(STARS.values()):
+        b.append(target(x, y, 26, delay=i * 1.2))
         b.append(bright_star(x, y, 1.0, tint, cls=f"tw tw{i % 5 + 1}"))
         b.append(label(x, y + 34, text, 14.5, WHITE, weight=400))
         b.append(label(x, y + 50, note, 8.5, GREY, spacing=2, weight=400, upper=True))
@@ -207,8 +222,98 @@ def horizon():
     return frame(H, "\n".join(b))
 
 
+# ───────────────────────── 4. star cards (opened from the README) ─────────────────────────
+# file slug -> (name, note, tint, description lines, stack, call to action)
+CARDS = {
+    "gdpr-copilot": ("gdpr-copilot", "compliance assistant", "#DDE7FF",
+                     ["Reads policies, code and documents, flags GDPR risk,", "and suggests a fix."],
+                     ["Python", "Streamlit", "OpenAI API", "SQLite"], "open repository"),
+    "fraud-detection-api": ("fraud-detection-api", "risk scoring", "#FFEBD6",
+                            ["Scores transactions with a rule engine, behavioural history", "and a Random Forest model."],
+                            ["FastAPI", "PostgreSQL", "scikit-learn", "Next.js"], "open repository"),
+    "real-estate-explorer": ("real-estate-explorer", "geospatial map", "#C9D8FF",
+                             ["An interactive map of the Val-de-Marne housing market,", "built on French open data."],
+                             ["React", "FastAPI", "PostGIS"], "open repository"),
+    "cinevault": ("cinevault", "movie discovery", "#FFD9B8",
+                  ["A movie discovery platform with real-time search", "and filters on the TMDB API."],
+                  ["Flask", "PostgreSQL", "JavaScript"], "open repository"),
+    "token-introspect": ("token-introspect", "security CLI", "#FFFFFF",
+                         ["Tells you who owns a GitHub or GitLab token and what it can", "reach, without ever printing it."],
+                         ["Python"], "open repository"),
+    "itinera": ("itinera", "recommendations", "#FFFFFF",
+                ["A recommendation engine driven by user preferences."],
+                ["React", "FastAPI", "Node.js", "PostgreSQL", "MongoDB", "Neo4j"], "all repositories"),
+}
+
+
+def cta(text):
+    return label(W - 44, 50, text + "  →", 10, SILVER, anchor="end", spacing=3, weight=400, upper=True)
+
+
+def chips(x, y, items):
+    out = []
+    for it in items:
+        w = len(it) * 8.4 + 26
+        out.append(f'<rect x="{x}" y="{y - 15}" width="{w:.0f}" height="23" rx="11.5" fill="#fff" fill-opacity=".05" stroke="{SILVER}" stroke-opacity=".35" stroke-width=".8"/>')
+        out.append(label(x + w / 2, y, it, 9.5, SILVER, spacing=1.5, weight=400, upper=True))
+        x += w + 8
+    return "".join(out)
+
+
+def star_card(seed, name, note, tint, desc, stack, action):
+    H = 230
+    b = [starfield(H, seed, density=.55, keep_clear=[(190, 30, 880, 210)]),
+         f'<circle cx="112" cy="115" r="60" fill="{tint}" opacity=".10" filter="url(#fog)"/>',
+         target(112, 115, 58),
+         bright_star(112, 115, 1.9, tint, cls="tw"),
+         label(222, 62, note, 10, GREY, anchor="start", spacing=3, weight=400, upper=True),
+         label(220, 104, name, 34, WHITE, anchor="start", weight=200, spacing=1),
+         cta(action)]
+    for i, line in enumerate(desc):
+        b.append(label(222, 136 + i * 21, line, 14.5, SILVER, anchor="start"))
+    b.append(chips(222, 198, stack))
+    return frame(H, "\n".join(b), PING_CSS)
+
+
+def forming_card():
+    H = 230
+    css = ".breathe{animation:br 6s ease-in-out infinite}@keyframes br{0%,100%{opacity:.5}50%{opacity:1}}"
+    b = [starfield(H, 31, density=.55),
+         label(44, 50, "Forming next", 10, GREY, anchor="start", spacing=3, weight=400, upper=True),
+         cta("open AI engineering lab")]
+    for i, (x, text) in enumerate([(190, "LLM applications"), (450, "RAG systems"), (710, "AI agents")]):
+        b.append(f'<g class="breathe" style="animation-delay:-{i * 2}s">'
+                 f'<circle cx="{x}" cy="104" r="22" fill="#B4C2E8" opacity=".8" filter="url(#fog)"/>'
+                 f'<circle cx="{x + 2}" cy="103" r="6" fill="#EEF2FF" opacity=".9" filter="url(#soft)"/></g>')
+        b.append(label(x, 152, text, 17, WHITE, weight=300, italic=True))
+    b.append(label(450, 196, "Not built yet. I am learning in the open, and the chart gains a star each time one ships.", 13.5, GREY))
+    return frame(H, "\n".join(b), css)
+
+
+def coordinates_card():
+    H = 230
+    rows = [("Based in", "Paris, France"),
+            ("Studied", "B.Sc. Computer Science, EPITA Paris"),
+            ("Day to day", "Full-stack work at Askeal: React, Node.js, TypeScript, auth flows, databases"),
+            ("Open to", "Opportunities, new connections and collaborations")]
+    b = [starfield(H, 44, density=.55, keep_clear=[(30, 70, 880, 215)]),
+         label(44, 50, "Coordinates", 10, GREY, anchor="start", spacing=3, weight=400, upper=True),
+         cta("connect on LinkedIn")]
+    for i, (k, v) in enumerate(rows):
+        y = 96 + i * 34
+        b.append(f'<circle cx="48" cy="{y - 4.5}" r="1.6" fill="#fff"/><circle cx="48" cy="{y - 4.5}" r="4.5" fill="#fff" opacity=".35" filter="url(#soft)"/>')
+        b.append(label(66, y, k, 9.5, GREY, anchor="start", spacing=3, weight=400, upper=True))
+        b.append(label(200, y, v, 14.5, WHITE, anchor="start"))
+    return frame(H, "\n".join(b))
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for name, fn in [("sky", sky), ("constellation", constellation), ("horizon", horizon)]:
         (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8")
         print("wrote", name, (OUT / f"{name}.svg").stat().st_size, "bytes")
+    for i, (slug, c) in enumerate(CARDS.items()):
+        (OUT / f"star-{slug}.svg").write_text(star_card(50 + i, *c), encoding="utf-8")
+    (OUT / "star-forming.svg").write_text(forming_card(), encoding="utf-8")
+    (OUT / "star-coordinates.svg").write_text(coordinates_card(), encoding="utf-8")
+    print("wrote", len(CARDS) + 2, "cards")
