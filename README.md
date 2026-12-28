@@ -1,100 +1,39 @@
-<div align="center">
-
-<img src="assets/hero-terminal.svg" width="100%" alt="Yashvi Tank"/>
-
-<sub>EPITA Paris — B.Sc. Computer Science &nbsp;·&nbsp; Full-Stack Developer Intern @ Askeal &nbsp;·&nbsp; Paris, France</sub>
-
-<br/><br/>
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yashvi-tank-247b2230/)
-[![GitHub](https://img.shields.io/badge/GitHub-161B22?style=flat-square&logo=github&logoColor=white)](https://github.com/Yashvi-tank)
-
-</div>
+<img src="assets/sky.svg" width="100%" alt="Yashvi Tank. AI Software Developer, Paris. Building software today, charting a course into AI. Open to opportunities, open to connect, open to collaborate."/>
 
 <br/>
 
-### 01 — Focus
+<img src="assets/constellation.svg" width="100%" alt="A star chart of projects. Built: gdpr-copilot, token-introspect, fraud-detection-api, real-estate-explorer, cinevault and itinera, joined by the stack they share. Forming next: LLM applications, RAG systems and AI agents."/>
 
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=Inter&size=14&duration=2400&pause=800&color=6366F1&center=true&vCenter=true&width=560&lines=currently+building+ai-powered+backend+systems;currently+learning+kubernetes+%2F+llm+engineering;currently+practicing+web+security+on+root-me;currently+shipping+production+features+at+askeal" alt="status ticker"/>
-
-<br/><br/>
-
-<img src="assets/boot-sequence.svg" width="100%" alt="focus areas"/>
-
-</div>
-
-### 02 — Stack
-
-<div align="center">
-<img src="assets/tech-field.svg" width="100%" alt="tech stack"/>
-</div>
-
-### 03 — Workflow · life @ Askeal
-
-<div align="center">
-<img src="assets/pipeline-flow.svg" width="100%" alt="engineering pipeline"/>
-</div>
-
-<p align="center"><sub>Shipping full-stack, security-adjacent product features: React front ends, Node.js/TypeScript services, auth flows &amp; DB-driven features — through Git branching, GitLab MRs and integration validation before production.</sub></p>
-
-### 04 — Projects
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**GDPR Copilot**
-<br/><sub>AI compliance assistant — scans policies &amp; source code for GDPR risk using RAG.</sub>
-<br/><br/><sub>`Python` `OpenAI API` `RAG` `SQLite`</sub>
-
-</td>
-<td width="33%" valign="top">
-
-**Itinera**
-<br/><sub>Preference-based recommendation engine built on user signals &amp; personalization.</sub>
-<br/><br/><sub>`React` `FastAPI` `Node.js` `PostgreSQL` `MongoDB` `Neo4j`</sub>
-
-</td>
-<td width="33%" valign="top">
-
-**CineVault**
-<br/><sub>Full-stack movie discovery platform — search, advanced filters, TMDB API.</sub>
-<br/><br/><sub>`Python` `Flask` `PostgreSQL` `JavaScript`</sub>
-
-</td>
-</tr>
-</table>
-
-<details>
-<summary>more projects — WorkSpeak AI · RedAlert · Cybersecurity Labs</summary>
 <br/>
 
-| Project | Description | Stack |
+### ✦ The stars, up close
+
+| star | what it is | made with |
 |---|---|---|
-| **WorkSpeak AI** | Backend-focused data processing & integration service | `Python` `FastAPI` `PostgreSQL` |
-| **RedAlert** | Android wellness app — cycle tracking, mood logging, personalized insights | `Java` `Android Studio` `Firebase` |
-| **Cybersecurity Labs** | Hands-on offensive security — Root-Me, Burp Suite, HTTP & auth exploitation | `Web Security` `Burp Suite` `Root-Me` |
+| [**gdpr-copilot**](https://github.com/Yashvi-tank/gdpr-copilot) | A compliance assistant that reads policies, code and documents, flags GDPR risk and suggests a fix. | Python · Streamlit · OpenAI API · SQLite |
+| [**fraud-detection-api**](https://github.com/Yashvi-tank/Fraud-detection-API) | Scores transactions with a rule engine, behavioural history and a Random Forest model. | FastAPI · PostgreSQL · scikit-learn · Next.js |
+| [**real-estate-explorer**](https://github.com/Yashvi-tank/real-estate-explorer) | An interactive map of the Val-de-Marne housing market, built on French open data. [See it live](https://real-estate-explorer-frontend.vercel.app). | React · FastAPI · PostGIS |
+| [**cinevault**](https://github.com/Yashvi-tank/CineVault) | A movie discovery platform with real-time search and filters on the TMDB API. | Flask · PostgreSQL · JavaScript |
+| [**token-introspect**](https://github.com/Yashvi-tank/token-introspect) | A CLI that tells you who owns a GitHub or GitLab token and what it can reach, without ever printing it. | Python |
+| **itinera** | A recommendation engine driven by user preferences. | React · FastAPI · Node.js · PostgreSQL · MongoDB · Neo4j |
 
-</details>
+### ✦ Forming next
 
-### 05 — Live Stats
+The three faint stars at the top of the chart are where I am heading: **LLM applications**, **RAG systems** and **AI agents**. I have not built them yet. I am learning in the open in my [AI Engineering Lab](https://github.com/Yashvi-tank/Ai-Engineering-Lab), and this chart will gain a star each time one ships.
 
-<p align="center"><sub>Rendered daily by a script I wrote — not a shared badge service. Pulls real numbers straight from the GitHub API.</sub></p>
+### ✦ Coordinates
 
-<div align="center">
-<img src="assets/stats-live.svg" width="100%" alt="live GitHub stats"/>
-</div>
+- **Based in** Paris, France
+- **Studied** B.Sc. Computer Science at EPITA Paris
+- **Day to day** full-stack work at Askeal: React front ends, Node.js and TypeScript services, auth flows, databases
+- **Open to** opportunities, new connections and collaborations
 
-### 06 — Connect
+<br/>
 
-<div align="center">
+<img src="assets/horizon.svg" width="100%" alt="Clear skies. Say hello."/>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yashvi-tank-247b2230/)
-[![GitHub](https://img.shields.io/badge/GitHub-161B22?style=flat-square&logo=github&logoColor=white)](https://github.com/Yashvi-tank)
-[![Email](https://img.shields.io/badge/Email-161B22?style=flat-square&logo=gmail&logoColor=white&color=6366F1)](mailto:YOUR_EMAIL_HERE)
-
-</div>
-
-<img src="assets/footer.svg" width="100%" alt=""/>
+<p align="center">
+  <a href="https://www.linkedin.com/in/yashvi-tank-247b2230/">LinkedIn</a>
+  &nbsp;&nbsp;✦&nbsp;&nbsp;
+  <a href="https://github.com/Yashvi-tank?tab=repositories">All repositories</a>
+</p>
