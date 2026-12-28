@@ -43,7 +43,7 @@ SIDE_A = [
     ("itinera", "recommendations",
      "A recommendation engine driven by user preferences.",
      ["React", "FastAPI", "Node.js", "PostgreSQL", "MongoDB", "Neo4j"],
-     "https://github.com/Yashvi-tank?tab=repositories", "All repositories"),
+     "https://github.com/Voyjy/itinera", "Open repository"),
 ]
 # Side B: not built yet.
 SIDE_B = [
